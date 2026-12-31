@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Cinzel', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  html, body, #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: none;
+    background-color: #05070b;
+    font-family: var(--font-sans);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.pixel-canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Dark Medieval RPG Options Drawer & Sleek Metallic Sliders */
+.rpg-drawer-backdrop {
+  transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rpg-drawer-panel {
+  transition:
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rpg-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border: 1px solid #354257;
+  background: #0a0e16;
+  outline: none;
+}
+
+.rpg-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  background: linear-gradient(180deg, #f3dca3 0%, #c89b44 65%, #7c591f 100%);
+  border: 1px solid #fbe8b8;
+  box-shadow: 0 0 8px rgba(200, 155, 68, 0.45);
+  transform: rotate(45deg);
+  cursor: pointer;
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.rpg-slider::-webkit-slider-thumb:hover {
+  transform: rotate(45deg) scale(1.12);
+  box-shadow: 0 0 12px rgba(243, 220, 163, 0.72);
+}
+
+.rpg-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 0;
+  background: linear-gradient(180deg, #f3dca3 0%, #c89b44 65%, #7c591f 100%);
+  border: 1px solid #fbe8b8;
+  box-shadow: 0 0 8px rgba(200, 155, 68, 0.45);
+  transform: rotate(45deg);
+  cursor: pointer;
+}
+
+.rpg-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.rpg-scroll::-webkit-scrollbar-track {
+  background: #080b11;
+}
+
+.rpg-scroll::-webkit-scrollbar-thumb {
+  background: #2f3b4f;
+  border: 1px solid #161d29;
+}
+
+.rpg-scroll::-webkit-scrollbar-thumb:hover {
+  background: #8a692b;
+}
+
+/* Dead Cells-inspired Luminous Blue Active Selection (Dark Medieval Adaptation) */
+@keyframes dc-blue-pulse {
+  0%, 100% {
+    opacity: 0.72;
+    box-shadow:
+      0 0 12px rgba(56, 189, 248, 0.34),
+      0 0 24px rgba(14, 165, 233, 0.2),
+      inset 0 0 14px rgba(56, 189, 248, 0.16);
+  }
+  50% {
+    opacity: 1;
+    box-shadow:
+      0 0 18px rgba(96, 165, 250, 0.62),
+      0 0 36px rgba(56, 189, 248, 0.36),
+      inset 0 0 20px rgba(96, 165, 250, 0.28);
+  }
+}
+
+@keyframes dc-blue-sweep {
+  0% {
+    transform: translateX(-100%) skewX(-18deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes dc-blue-pop {
+  0% {
+    transform: scale(0.975);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes dc-text-pulse {
+  0%, 100% {
+    opacity: 0.62;
+    transform: scaleX(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1.04);
+  }
+}
+
+@keyframes credits-fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dc-selected-aura {
+  animation: dc-blue-pulse 2.1s ease-in-out infinite;
+}
+
+.dc-text-aura {
+  animation: dc-text-pulse 2.1s ease-in-out infinite;
+}
+
+.dc-selected-sweep {
+  animation: dc-blue-sweep 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.dc-selected-enter {
+  animation: dc-blue-pop 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.credits-reveal {
+  opacity: 0;
+  animation: credits-fade-up 750ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rpg-drawer-backdrop,
+  .rpg-drawer-panel,
+  .rpg-slider::-webkit-slider-thumb {
+    transition: none !important;
+  }
+
+  .dc-selected-aura,
+  .dc-text-aura,
+  .dc-selected-sweep,
+  .dc-selected-enter,
+  .credits-reveal {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+}

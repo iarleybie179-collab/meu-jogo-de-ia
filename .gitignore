@@ -1,0 +1,13 @@
+node_modules/
+dist/
+build/
+coverage/
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+
+# Arquivos temporários do Google AI Studio
+.aistudio/artifacts/brain/**/.system_generated/
+.aistudio/artifacts/brain/**/.tempmediaStorage/
